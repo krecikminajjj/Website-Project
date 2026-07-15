@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="cs">
+<html lang="sk">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Google SERP export</title>
+    <title>Export výsledkov Google</title>
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
@@ -12,25 +12,25 @@
         <div class="title-row">
           <div>
             <p class="eyebrow">mozna.inizio.cz</p>
-            <h1 id="page-title">Google SERP export</h1>
+            <h1 id="page-title">Export výsledkov Google</h1>
           </div>
-          <button class="secondary" id="downloadButton" type="button" disabled>Ulozit JSON</button>
+          <button class="secondary" id="downloadButton" type="button" disabled>Uložiť JSON</button>
         </div>
 
         <form id="searchForm" class="search-form">
-          <label for="query">Klicove slovni spojeni</label>
+          <label for="query">Kľúčové slovné spojenie</label>
           <div class="search-row">
             <input id="query" name="q" type="search" autocomplete="off" required autofocus placeholder="napr. seo audit">
-            <button type="submit">Vyhledat</button>
+            <button type="submit">Vyhľadať</button>
           </div>
         </form>
 
-        <p id="status" class="status" role="status" aria-live="polite">Zadejte dotaz a spustte vyhledavani.</p>
+        <p id="status" class="status" role="status" aria-live="polite">Zadajte dopyt a spustite vyhľadávanie.</p>
       </section>
 
       <section class="results-panel" aria-labelledby="results-title">
         <div class="results-heading">
-          <h2 id="results-title">Organicke vysledky</h2>
+          <h2 id="results-title">Organické výsledky</h2>
           <p id="resultMeta"></p>
         </div>
         <ol id="results" class="results"></ol>

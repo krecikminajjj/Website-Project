@@ -26,7 +26,7 @@ export function createAppServer(options = {}) {
     handleRequest(request, response, { publicDir, searchFn }).catch((error) => {
       console.error(error);
       sendJson(response, error.statusCode ?? 500, {
-        error: error.expose ? error.message : 'Vyhledavani se nepodarilo.',
+        error: error.expose ? error.message : 'Vyhľadávanie sa nepodarilo.',
         detail: process.env.NODE_ENV === 'production' ? undefined : error.message
       });
     });
@@ -64,7 +64,7 @@ async function handleSearch(request, response, url, searchFn) {
 
   const query = (url.searchParams.get('q') ?? '').trim();
   if (!query) {
-    sendJson(response, 400, { error: 'Zadejte klicove slovni spojeni.' });
+    sendJson(response, 400, { error: 'Zadajte kľúčové slovné spojenie.' });
     return;
   }
 
@@ -119,6 +119,6 @@ if (isMain) {
   const host = process.env.HOST ?? '0.0.0.0';
 
   createAppServer().listen(port, host, () => {
-    console.log(`Server bezi na http://localhost:${port}`);
+    console.log(`Server beží na http://localhost:${port}`);
   });
 }

@@ -9,7 +9,7 @@ export async function fetchSerpApiResults(query, options = {}) {
   const apiKey = env.SERPAPI_KEY;
 
   if (!apiKey) {
-    throw new SearchProviderError('Chybi SERPAPI_KEY pro stabilni Google SERP provider.', { statusCode: 500 });
+    throw new SearchProviderError('Chýba SERPAPI_KEY potrebný na získanie výsledkov Google.', { statusCode: 500 });
   }
 
   const url = new URL(env.SERPAPI_URL ?? DEFAULT_SERPAPI_URL);
@@ -25,16 +25,16 @@ export async function fetchSerpApiResults(query, options = {}) {
   try {
     response = await fetchImpl(url, { headers: { accept: 'application/json' } });
   } catch (error) {
-    throw new SearchProviderError('SerpApi neni dostupne.', { cause: error });
+    throw new SearchProviderError('Služba SerpApi nie je dostupná.', { cause: error });
   }
 
   if (!response.ok) {
-    throw new SearchProviderError(`SerpApi vratilo HTTP ${response.status}.`, { statusCode: 502 });
+    throw new SearchProviderError(`SerpApi vrátilo stav HTTP ${response.status}.`, { statusCode: 502 });
   }
 
   const payload = await response.json();
   if (payload.error) {
-    throw new SearchProviderError(`SerpApi chyba: ${payload.error}`, { statusCode: 502 });
+    throw new SearchProviderError(`Chyba SerpApi: ${payload.error}`, { statusCode: 502 });
   }
 
   return mapSerpApiOrganicResults(payload, Number.parseInt(env.GOOGLE_NUM ?? '10', 10));

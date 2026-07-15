@@ -8,19 +8,19 @@ test('mapSerpApiOrganicResults maps organic_results to the export schema', () =>
     organic_results: [
       {
         position: 1,
-        title: 'Prvni vysledek',
+        title: 'Prvý výsledok',
         link: 'https://example.com/a',
         displayed_link: 'example.com',
-        snippet: 'Popis prvniho vysledku.'
+        snippet: 'Popis prvého výsledku.'
       },
       {
-        title: 'Vysledek bez URL'
+        title: 'Výsledok bez URL'
       },
       {
         position: 3,
-        title: 'Druhy vysledek',
+        title: 'Druhý výsledok',
         link: 'https://inizio.cz/',
-        snippet: 'Popis druheho vysledku.'
+        snippet: 'Popis druhého výsledku.'
       }
     ]
   };
@@ -28,17 +28,17 @@ test('mapSerpApiOrganicResults maps organic_results to the export schema', () =>
   assert.deepEqual(mapSerpApiOrganicResults(payload), [
     {
       position: 1,
-      title: 'Prvni vysledek',
+      title: 'Prvý výsledok',
       url: 'https://example.com/a',
       displayedUrl: 'example.com',
-      snippet: 'Popis prvniho vysledku.'
+      snippet: 'Popis prvého výsledku.'
     },
     {
       position: 2,
-      title: 'Druhy vysledek',
+      title: 'Druhý výsledok',
       url: 'https://inizio.cz/',
       displayedUrl: 'inizio.cz',
-      snippet: 'Popis druheho vysledku.'
+      snippet: 'Popis druhého výsledku.'
     }
   ]);
 });

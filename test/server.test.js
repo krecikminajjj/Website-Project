@@ -54,7 +54,7 @@ test('GET /api/search validates empty query', async () => {
     const payload = await response.json();
 
     assert.equal(response.status, 400);
-    assert.equal(payload.error, 'Zadejte klicove slovni spojeni.');
+    assert.equal(payload.error, 'Zadajte kľúčové slovné spojenie.');
   } finally {
     await close(server);
   }

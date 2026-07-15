@@ -12,12 +12,12 @@ form.addEventListener('submit', async (event) => {
 
   const query = queryInput.value.trim();
   if (!query) {
-    setStatus('Zadejte klicove slovni spojeni.', true);
+    setStatus('Zadajte kľúčové slovné spojenie.', true);
     return;
   }
 
   setLoading(true);
-  setStatus('Vyhledavam organicke vysledky...');
+  setStatus('Vyhľadávam organické výsledky...');
   resultMeta.textContent = '';
   resultList.replaceChildren();
   currentPayload = null;
@@ -30,7 +30,7 @@ form.addEventListener('submit', async (event) => {
     const payload = await response.json();
 
     if (!response.ok) {
-      throw new Error(payload.error ?? 'Vyhledavani se nepodarilo.');
+      throw new Error(payload.error ?? 'Vyhľadávanie sa nepodarilo.');
     }
 
     currentPayload = payload;
@@ -64,7 +64,7 @@ downloadButton.addEventListener('click', () => {
 });
 
 function renderResults(payload) {
-  resultMeta.textContent = `${payload.count} vysledku, provider: ${payload.provider}`;
+  resultMeta.textContent = `Počet výsledkov: ${payload.count}, zdroj: ${payload.provider}`;
   resultList.replaceChildren();
 
   for (const result of payload.results) {
@@ -84,7 +84,7 @@ function renderResults(payload) {
     url.className = 'result-url';
     url.textContent = result.displayedUrl || result.url;
     snippet.className = 'result-snippet';
-    snippet.textContent = result.snippet || 'Bez dostupneho popisu.';
+    snippet.textContent = result.snippet || 'Bez dostupného popisu.';
 
     article.append(title, url, snippet);
     item.append(article);
@@ -110,5 +110,5 @@ function slugify(value) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
-    .slice(0, 60) || 'dotaz';
+    .slice(0, 60) || 'dopyt';
 }
