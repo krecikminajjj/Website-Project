@@ -49,6 +49,7 @@ downloadButton.addEventListener('click', () => {
     return;
   }
 
+  // Create the export in the browser so no temporary file is needed on the server.
   const json = JSON.stringify(currentPayload, null, 2);
   const blob = new Blob([json], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -102,6 +103,7 @@ function setStatus(message, isError = false) {
 }
 
 function slugify(value) {
+  // Produce a safe, readable filename from the original search query.
   return String(value)
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')

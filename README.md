@@ -1,46 +1,50 @@
-# Google SERP export pro mozna.inizio.cz
+# Export výsledkov Google pre mozna.inizio.cz
 
-Jednoducha Node aplikace se stranou s jednim inputem. Po zadani klicoveho slovniho spojeni vrati organicke vysledky z prvni strany Google a umozni je ulozit jako JSON.
+Jednoduchá Node.js aplikácia s HTML stránkou a jedným vstupným poľom. Po zadaní kľúčového slovného spojenia zobrazí organické výsledky z prvej strany Googlu a umožní ich uložiť do počítača ako štruktúrovaný JSON súbor.
 
-## Spusteni lokalne
+## Požiadavky
 
-```bash
+- Node.js 18.18 alebo novší
+- voliteľne Docker a Docker Compose
+- pre spoľahlivú verejnú ukážku API kľúč zo služby SerpApi
+
+## Lokálne spustenie
+
+V PowerShelli spustite:
+
+```powershell
+$env:SERPAPI_KEY="vas_api_kluc"
 npm start
 ```
 
-Aplikace pobezi na `http://localhost:3000`.
+Aplikácia bude dostupná na adrese `http://localhost:3000`.
 
-Pro stabilni produkcni provoz doporucuji pouzit SerpApi, protoze prime stahovani HTML z Google muze narazit na CAPTCHA nebo zmenu markup struktury:
-
-```bash
-SERPAPI_KEY=xxx SEARCH_PROVIDER=serpapi npm start
-```
-
-Bez `SERPAPI_KEY` se pouzije fallback `SEARCH_PROVIDER=google-html`, ktery parsuje primo HTML odpoved Google.
+API kľúč neukladajte do zdrojového kódu ani do Git repozitára.
 
 ## Testy
 
-```bash
+```powershell
 npm test
 ```
 
-Testy overuji:
+Testy overujú:
 
-- prevod SerpApi `organic_results` do vystupniho JSON schematu,
-- parser Google HTML, vcetne odfiltrovani reklam/internich Google odkazu,
-- API endpoint `/api/search` a validaci prazdneho dotazu.
+- prevod `organic_results` zo SerpApi do výstupnej JSON schémy,
+- API endpoint `/api/search` a validáciu prázdneho dopytu.
 
 ## Docker Compose
 
-```bash
+Najprv vytvorte lokálny súbor `.env` podľa vzoru `.env.example` a doplňte API kľúč. Potom spustite:
+
+```powershell
 docker compose up --build
 ```
 
-Volitelne lze pridat promenne prostredi do `.env` podle `.env.example`.
+Aplikácia bude dostupná na adrese `http://localhost:3000`.
 
-## Vystupni format
+## Výstupný formát
 
-Endpoint `GET /api/search?q=dotaz` vraci strukturovany JSON:
+Endpoint `GET /api/search?q=dopyt` vracia štruktúrovaný JSON:
 
 ```json
 {
@@ -52,31 +56,13 @@ Endpoint `GET /api/search?q=dotaz` vraci strukturovany JSON:
   "results": [
     {
       "position": 1,
-      "title": "Nazev vysledku",
+      "title": "Názov výsledku",
       "url": "https://example.com/",
       "displayedUrl": "example.com",
-      "snippet": "Popis vysledku"
+      "snippet": "Popis výsledku"
     }
   ]
 }
 ```
 
-## Deploy
-
-Na Render/Railway/Fly.io staci nastavit start command:
-
-```bash
-npm start
-```
-
-A promenne prostredi:
-
-```bash
-SEARCH_PROVIDER=serpapi
-SERPAPI_KEY=xxx
-NODE_ENV=production
-```
-
-## Poznamka k zadani
-
-Vystup obsahuje pouze organicke vysledky. Produkcni cesta pres SerpApi pouziva pole `organic_results`; fallback parser z Google HTML odfiltruje Google interni odkazy a reklamni odkazy typu `/aclk`.
+Výstup obsahuje iba organické výsledky, pretože aplikácia spracúva výhradne pole `organic_results` zo SerpApi.

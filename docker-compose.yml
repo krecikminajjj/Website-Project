@@ -5,7 +5,6 @@ services:
       - "3000:3000"
     environment:
       PORT: 3000
-      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-google-html}
       SERPAPI_KEY: ${SERPAPI_KEY:-}
       GOOGLE_HL: ${GOOGLE_HL:-cs}
       GOOGLE_GL: ${GOOGLE_GL:-cz}

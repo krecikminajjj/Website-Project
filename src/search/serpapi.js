@@ -41,6 +41,7 @@ export async function fetchSerpApiResults(query, options = {}) {
 }
 
 export function mapSerpApiOrganicResults(payload, limit = 10) {
+  // Reading only organic_results prevents ads and other SERP widgets from entering the export.
   const organicResults = Array.isArray(payload?.organic_results) ? payload.organic_results : [];
   const mappedResults = [];
   const seenUrls = new Set();
@@ -49,6 +50,7 @@ export function mapSerpApiOrganicResults(payload, limit = 10) {
     const url = cleanText(item.link ?? item.url);
     const title = cleanText(item.title);
 
+    // Skip incomplete, unsafe, or duplicate entries returned by the provider.
     if (!title || !isHttpUrl(url) || seenUrls.has(url)) {
       continue;
     }

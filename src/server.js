@@ -9,6 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DEFAULT_PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
+// Only files required by the frontend can be served from the public directory.
 const STATIC_FILES = new Set(['index.html', 'app.js', 'styles.css']);
 const MIME_TYPES = new Map([
   ['.html', 'text/html; charset=utf-8'],
@@ -17,6 +18,7 @@ const MIME_TYPES = new Map([
 ]);
 
 export function createAppServer(options = {}) {
+  // Injectable dependencies keep API tests independent from external search services.
   const publicDir = options.publicDir ?? DEFAULT_PUBLIC_DIR;
   const searchFn = options.searchFn ?? searchGoogle;
 
@@ -70,6 +72,7 @@ async function handleSearch(request, response, url, searchFn) {
   const searchPayload = await searchFn(query);
   const results = Array.isArray(searchPayload) ? searchPayload : searchPayload.results;
 
+  // Return one stable machine-readable schema for the frontend and JSON export.
   sendJson(response, 200, {
     query,
     provider: searchPayload.provider ?? 'custom',
