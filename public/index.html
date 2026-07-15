@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Google SERP export</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="search-panel" aria-labelledby="page-title">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">mozna.inizio.cz</p>
+            <h1 id="page-title">Google SERP export</h1>
+          </div>
+          <button class="secondary" id="downloadButton" type="button" disabled>Ulozit JSON</button>
+        </div>
+
+        <form id="searchForm" class="search-form">
+          <label for="query">Klicove slovni spojeni</label>
+          <div class="search-row">
+            <input id="query" name="q" type="search" autocomplete="off" required autofocus placeholder="napr. seo audit">
+            <button type="submit">Vyhledat</button>
+          </div>
+        </form>
+
+        <p id="status" class="status" role="status" aria-live="polite">Zadejte dotaz a spustte vyhledavani.</p>
+      </section>
+
+      <section class="results-panel" aria-labelledby="results-title">
+        <div class="results-heading">
+          <h2 id="results-title">Organicke vysledky</h2>
+          <p id="resultMeta"></p>
+        </div>
+        <ol id="results" class="results"></ol>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
