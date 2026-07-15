@@ -2,5 +2,3 @@ node_modules/
 .env
 .server.pid
 *.zip
-video-scenar.txt
-vysvetlenie-kodu.txt
