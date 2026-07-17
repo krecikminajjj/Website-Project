@@ -4,6 +4,7 @@ import test from 'node:test';
 import { createAppServer } from '../src/server.js';
 
 test('GET /api/search returns structured machine readable output', async () => {
+  // Inject a deterministic search function so the test never calls SerpApi or needs an API key.
   const server = createAppServer({
     searchFn: async (query) => ({
       provider: 'test',
@@ -21,6 +22,7 @@ test('GET /api/search returns structured machine readable output', async () => {
 
   await listen(server);
 
+  // Always close the temporary server, even when an assertion fails.
   try {
     const address = server.address();
     const response = await fetch(`http://127.0.0.1:${address.port}/api/search?q=seo`);
@@ -45,6 +47,7 @@ test('GET /api/search returns structured machine readable output', async () => {
 });
 
 test('GET /api/search validates empty query', async () => {
+  // The request is rejected before the default real search function can be reached.
   const server = createAppServer();
   await listen(server);
 
@@ -60,13 +63,28 @@ test('GET /api/search validates empty query', async () => {
   }
 });
 
+/**
+ * Starts a test server on an available local port.
+ *
+ * @param {import('node:http').Server} server Server to start.
+ * @returns {Promise<void>} Resolves when the server begins listening.
+ */
 function listen(server) {
+  // Port zero asks the operating system to choose an available ephemeral port.
   return new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 }
 
+/**
+ * Closes a test server and any remaining connections.
+ *
+ * @param {import('node:http').Server} server Server to close.
+ * @returns {Promise<void>} Resolves after the server has closed.
+ */
 function close(server) {
+  // Convert Node's callback API to a Promise so tests can await complete cleanup.
   return new Promise((resolve, reject) => {
     server.close((error) => (error ? reject(error) : resolve()));
+    // Optional chaining keeps cleanup compatible with Node versions lacking these helpers.
     server.closeIdleConnections?.();
     server.closeAllConnections?.();
   });

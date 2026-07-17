@@ -1,10 +1,13 @@
 services:
   serp-export:
+    # Build the Dockerfile found in the current project directory.
     build: .
     ports:
+      # Publish host port 3000 to the application's container port 3000.
       - "3000:3000"
     environment:
       PORT: 3000
+      # Values come from the shell or a local .env file; defaults follow ':-'.
       SERPAPI_KEY: ${SERPAPI_KEY:-}
       GOOGLE_HL: ${GOOGLE_HL:-cs}
       GOOGLE_GL: ${GOOGLE_GL:-cz}

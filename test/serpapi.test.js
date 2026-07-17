@@ -4,6 +4,7 @@ import test from 'node:test';
 import { mapSerpApiOrganicResults } from '../src/search/serpapi.js';
 
 test('mapSerpApiOrganicResults maps organic_results to the export schema', () => {
+  // The middle item is intentionally incomplete and must be removed by the mapper.
   const payload = {
     organic_results: [
       {
@@ -25,6 +26,7 @@ test('mapSerpApiOrganicResults maps organic_results to the export schema', () =>
     ]
   };
 
+  // The surviving entries are renumbered and a missing displayed URL is derived from the link.
   assert.deepEqual(mapSerpApiOrganicResults(payload), [
     {
       position: 1,

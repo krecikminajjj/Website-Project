@@ -1,4 +1,5 @@
 :root {
+  /* Central design tokens keep the color palette consistent and easy to change. */
   color-scheme: light;
   --bg: #f6f7f4;
   --surface: #ffffff;
@@ -13,6 +14,7 @@
 }
 
 * {
+  /* Include padding and borders inside declared element dimensions. */
   box-sizing: border-box;
 }
 
@@ -89,6 +91,7 @@ label {
 }
 
 .search-row {
+  /* Let the input grow while the submit button keeps its natural width. */
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
@@ -111,6 +114,7 @@ input {
 
 input:focus,
 button:focus-visible {
+  /* A visible focus ring makes keyboard navigation easier to follow. */
   outline: 3px solid color-mix(in srgb, var(--focus) 40%, transparent);
   outline-offset: 2px;
 }
@@ -170,6 +174,7 @@ button:disabled {
 }
 
 .results {
+  /* Cards use their own visible numbering, so remove the browser's list markers. */
   display: grid;
   gap: 12px;
   margin: 0;
@@ -211,6 +216,7 @@ button:disabled {
 }
 
 @media (max-width: 680px) {
+  /* Stack controls and headings on narrow screens to avoid horizontal overflow. */
   .shell {
     width: min(100% - 20px, 1080px);
     padding: 18px 0;

@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
+    <!-- The main shell limits line length and centers both application panels. -->
     <main class="shell">
       <section class="search-panel" aria-labelledby="page-title">
         <div class="title-row">
@@ -17,6 +18,7 @@
           <button class="secondary" id="downloadButton" type="button" disabled>Uložiť JSON</button>
         </div>
 
+        <!-- JavaScript intercepts this form and sends the search without reloading the page. -->
         <form id="searchForm" class="search-form">
           <label for="query">Kľúčové slovné spojenie</label>
           <div class="search-row">
@@ -25,6 +27,7 @@
           </div>
         </form>
 
+        <!-- The live region announces progress and errors to assistive technologies. -->
         <p id="status" class="status" role="status" aria-live="polite">Zadajte dopyt a spustite vyhľadávanie.</p>
       </section>
 
@@ -33,10 +36,12 @@
           <h2 id="results-title">Organické výsledky</h2>
           <p id="resultMeta"></p>
         </div>
+        <!-- Result cards are created here dynamically by app.js. -->
         <ol id="results" class="results"></ol>
       </section>
     </main>
 
+    <!-- Loading at the end ensures the DOM exists before app.js queries its elements. -->
     <script src="/app.js" type="module"></script>
   </body>
 </html>

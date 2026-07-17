@@ -1,3 +1,4 @@
+# Generated dependencies, local secrets, process files, and archives are not versioned.
 node_modules/
 .env
 .server.pid

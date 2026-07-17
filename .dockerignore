@@ -1,3 +1,4 @@
+# Keep source-control metadata and local artifacts out of the Docker build context.
 .git
 node_modules
 mozna-inizio-google-serp.zip
